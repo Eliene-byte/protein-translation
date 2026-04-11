@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/protein-translation/canonical-data.json
-# File last updated on 2024-07-08
+# File last updated on 2026-04-11
 
 import unittest
 
@@ -139,3 +139,16 @@ class ProteinTranslationTest(unittest.TestCase):
         value = "AUGAUG"
         expected = ["Methionine", "Methionine"]
         self.assertEqual(proteins(value), expected)
+
+    # New canonical tests for error handling (Issue Sync 2026)
+    def test_non_existing_codon_causes_errors(self):
+        value = "AAA"
+        with self.assertRaises(ValueError) as cm:
+            proteins(value)
+        self.assertEqual(str(cm.exception), "Invalid codon")
+
+    def test_incomplete_rna_sequence_can_not_be_translated(self):
+        value = "AUGU"
+        with self.assertRaises(ValueError) as cm:
+            proteins(value)
+        self.assertEqual(str(cm.exception), "Invalid codon")
